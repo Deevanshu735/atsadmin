@@ -1,0 +1,209 @@
+.days-name {
+  color: blue;
+  font-family: 'Kumbh Sans', sans-serif;
+  font-size: 50px;
+  font-weight: 400;
+  line-height: 22.32px;
+  text-align: center;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
+
+  color: #ffffff;
+  /* White text for contrast */
+  /* Optional: Padding for better spacing */
+  border-radius: 5px;
+}
+
+/* Ensure the calendar fits well on smaller screens
+/* Ensure the calendar fits well on smaller screens */
+.calender {
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.day-name {
+  color: blue;
+  font-size: 40px;
+  /* Adjust font size for day names */
+  font-weight: bold;
+  padding: px;
+}
+
+/* Card and Shadow styling for days */
+.day {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px;
+  height: 80px;
+  /* Height of the day box */
+}
+
+.day-card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  background-color: #fff;
+  border-radius: 5px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  font-size: 18px;
+  transition: background-color 0.3s ease;
+}
+
+/* Selected day style */
+.day.selected .day-card {
+  background-color: #006EBE;
+  color: white;
+}
+
+/* Button styles for responsiveness */
+button {
+  font-size: 16px;
+}
+
+/* Adjust "Today" button */
+.text-right p {
+  font-size: 14px;
+}
+
+/* Mobile-first responsive design */
+@media (max-width: 576px) {
+  .day-name {
+    font-size: 12px;
+    /* Smaller font for mobile */
+  }
+
+  .day-card {
+    font-size: 14px;
+    /* Smaller font for mobile */
+    padding: 8px;
+    /* Smaller padding */
+  }
+
+  .header .text-center span {
+    font-size: 18px;
+    /* Smaller text for month/year */
+  }
+}
+
+/* Larger screen adjustments */
+@media (min-width: 576px) {
+  .day-name {
+    font-size: 14px;
+    /* Default font for larger screens */
+  }
+
+  .day-card {
+    font-size: 18px;
+    /* Default font for larger screens */
+  }
+}
+
+@media (max-width: 576px) {
+
+  .days-name,
+  .days {
+    font-size: 12px;
+  }
+
+  .days .selected {
+    background-color: #006ebe;
+    color: white;
+  }
+}
+
+@media (max-width: 576px) {
+  .sunday-box {
+    font-size: px;
+    /* Smaller font for very narrow screens */
+    padding: 1px 3px;
+ 
+  }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  .header {
+    padding: 0px 0px;
+  }
+
+  .header .col {
+    margin-bottom: 30px;
+  }
+
+  .header button, .header span {
+    margin-bottom: 30px;
+  }
+
+  .header .p,
+  .header .p {
+    margin-bottom: 190px
+   
+ 
+  }
+}
+
+.calender {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  max-width: 100%;
+  /* Ensure it doesn't exceed the viewport width */
+  padding: 0 10px;
+  /* Add padding for better spacing */
+}
+
+.day-name,
+.day-card {
+  text-align: center;
+  overflow: hidden;
+  /* Prevent content overflow */
+}
+
+.day {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.day-card {
+  flex: 1 0 calc(100% / 7);
+  /* Ensure responsive sizing for each day */
+  aspect-ratio: 1 / 1;
+  /* Maintain square shape */
+  background-color: #fff;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  font-size: 14px;
+  /* Adjust font size */
+  transition: background-color 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .calender {
+    max-width: 100%;
+  }
+
+  .day-card {
+    font-size: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    /* Smaller shadows */
+  }
+
+  .header span {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 576px) {
+  .calender {
+    padding: 0 5px;
+  }
+
+  .day-card {
+    font-size: 10px;
+    padding: 5px;
+  }
+}

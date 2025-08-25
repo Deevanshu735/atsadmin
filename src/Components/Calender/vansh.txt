@@ -1,0 +1,873 @@
+import { LuSquareArrowLeft } from "react-icons/lu";
+import React, { useEffect, useState } from "react";
+import { BsArrowRightSquareFill } from "react-icons/bs";
+import { Container, Row, Col, Button, Card } from "react-bootstrap";
+
+const dayNames = ["Sun","Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+function Calender() {
+  const calender1style = {
+    borderRadius: "5px",
+    border: "none",
+    height: "60px",
+    overflow: "hidden",
+    boxShadow: "0px 2px 4px 1px rgba(0, 0, 0, 0.2)",
+    fontSize: "1rem",
+  };
+  const isToday = (day) => {
+    const today = new Date();
+    return (
+      today.getDate() === day.getDate() &&
+      today.getMonth() === day.getMonth() &&
+      today.getFullYear() === day.getFullYear()
+    );
+  };
+  
+  const [currentDate, setcurrentDate] = useState(new Date());
+  const [daysInMonth, setDaysInMonth] = useState([]);
+  const [startDay, setStartDay] = useState(0);
+  const [selectedDay, setSelectedDay] = useState(null);
+
+  useEffect(() => {
+    const year = currentDate.getFullYear();
+    const month = currentDate.getMonth();
+    const date = new Date(year, month, 1);
+    const days = [];
+
+    while (date.getMonth() === month) {
+      days.push(new Date(date));
+      date.setDate(date.getDate() + 1);
+    }
+
+    setDaysInMonth(days);
+    setStartDay(new Date(year, month, 1).getDay());
+  }, [currentDate]);
+
+  const preMonth = () => {
+    setcurrentDate(
+      new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1)
+    );
+  };
+
+  const nextMonth = () => {
+    setcurrentDate(
+      new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1)
+    );
+  };
+
+  return (
+    <>
+      <Container className="calender my-2 p-0" fluid>
+        <Card style={calender1style}>
+          {/* Header with arrows and date */}
+          <Row className="header" style={{ padding: '10px', display: 'flex', alignItems: 'center' }}>
+            {/* Left section with arrows */}
+            <Col xs={3} sm={3} md={3} lg={2} style={{ display: 'flex', alignItems: 'center' }}>
+              <LuSquareArrowLeft style={{ fontSize: '40px', color: '#006EBE' }} />
+              <BsArrowRightSquareFill style={{ fontSize: '35px', color: '#006EBE', marginLeft: '10px' }} />
+            </Col>
+
+            {/* Center section with month/year */}
+            <Col xs={6} sm={6} md={6} lg={6} style={{ textAlign: 'center' }}>
+              <span
+                style={{
+                  fontWeight: "400",
+                  fontSize: "22px",
+                  lineHeight: "27.29px",
+                }}
+              >
+                {currentDate.toLocaleString("default", { month: "long" })}{" "}
+                {currentDate.getFullYear()}
+              </span>
+            </Col>
+
+            {/* Right section with Today button */}
+            <Col xs={3} sm={3} md={3} lg={3} style={{ textAlign: 'right' }}>
+              <button
+                style={{
+                  width: '80px',
+                  height: '37px',
+                  borderRadius: '5px 0px 0px 0px',
+                  backgroundColor: '#006EBE',
+                  border: 'none',
+                  color: 'white'
+                }}
+              >
+                Today
+              </button>
+            </Col>
+</Row>
+        </Card>
+        <Card  style={{marginTop:'10px',borderRadius: "5px",
+    border: "none",
+    height: "60px",
+    overflow: "hidden",
+    boxShadow: "0px 2px 4px 1px rgba(0, 0, 0, 0.2)",
+    fontSize: "1rem",}}>
+        <Row className='days-name' style={{ marginTop:'20px'}}>
+                {dayNames.map((day) => (
+                   <Col key={day} className="day-name text-center">{day}</Col>
+               ))}
+         </Row></Card>
+
+         
+         <Row className="days mt-3" style={{ gap: "10px" }}>
+  {/* Render rows of dates, each containing exactly 7 days */}
+  {Array.from({ length: Math.ceil((daysInMonth.length + startDay) / 7) }).map(
+    (_, rowIndex) => (
+      <Row
+        key={rowIndex}
+        className="w-100"
+        style={{
+          display: "flex",
+          justifyContent: "space-between", // Ensure even spacing between boxes
+          marginBottom: "10px", // Add space between rows
+        }}
+      >
+        {Array.from({ length: 7 }).map((_, colIndex) => {
+          const dayIndex = rowIndex * 7 + colIndex - startDay;
+
+          if (rowIndex === 0 && colIndex < startDay) {
+            // Handle empty cells for the first row
+            return (
+              <Col
+                key={`empty-${colIndex}`}
+                className="border"
+                style={{
+                  height: "161px",
+                  width: "100%",
+                  backgroundColor: "#fff",
+                  margin: "5px",
+                  borderRadius: "5px", // Optional: rounded corners
+                  boxShadow: "0 2px 4px rgba(0, 0, 0, 0.1)", // Add subtle shadow for better visual separation
+                }}
+              ></Col>
+            );
+          }
+
+          const day = daysInMonth[dayIndex];
+          return day ? (
+            <Col
+              key={colIndex}
+              className={`border text-center ${
+                selectedDay && selectedDay.getDate() === day.getDate()
+                  ? "selected"
+                  : ""
+              }`}
+              style={{
+                height: "161px",
+                width: "100%",
+                backgroundColor: isToday(day) ? "#006EBE" : "#fff",
+                color: isToday(day) ? "#fff" : "#000",
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                cursor: "pointer",
+                margin: "5px",
+                borderRadius: "5px", // Optional: rounded corners
+                boxShadow: "0 2px 4px rgba(0, 0, 0, 0.1)", // Add subtle shadow for better visual separation
+              }}
+              onClick={() => setSelectedDay(day)}
+            >
+              {day.getDate()}
+            </Col>
+          ) : (
+            <Col
+              key={colIndex}
+              className="border"
+              style={{
+                height: "161px",
+                width: "100%",
+                backgroundColor: "#fff",
+                margin: "5px",
+                borderRadius: "5px",
+                boxShadow: "0 2px 4px rgba(0, 0, 0, 0.1)",
+              }}
+            ></Col>
+          );
+        })}
+      </Row>
+    )
+  )}
+</Row>
+
+
+      </Container>
+
+      
+    
+    </>
+  );
+}
+
+export default Calender;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import { LuSquareArrowLeft } from "react-icons/lu";
+import React, { useEffect, useState } from "react";
+import { BsArrowRightSquareFill } from "react-icons/bs";
+import { Container, Row, Col, Card } from "react-bootstrap";
+
+const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+function Calender() {
+  const calender1style = {
+    borderRadius: "5px",
+    border: "none",
+    height: "60px",
+    overflow: "hidden",
+    boxShadow: "0px 2px 4px 1px rgba(0, 0, 0, 0.2)",
+    fontSize: "1rem",
+  };
+
+  const isToday = (day) => {
+    const today = new Date();
+    return (
+      today.getDate() === day.getDate() &&
+      today.getMonth() === day.getMonth() &&
+      today.getFullYear() === day.getFullYear()
+    );
+  };
+
+  const [currentDate, setcurrentDate] = useState(new Date());
+  const [daysInMonth, setDaysInMonth] = useState([]);
+  const [startDay, setStartDay] = useState(0);
+  const [selectedDay, setSelectedDay] = useState(null);
+
+  useEffect(() => {
+    const year = currentDate.getFullYear();
+    const month = currentDate.getMonth();
+    const date = new Date(year, month, 1);
+    const days = [];
+
+    while (date.getMonth() === month) {
+      days.push(new Date(date));
+      date.setDate(date.getDate() + 1);
+    }
+
+    setDaysInMonth(days);
+    setStartDay(new Date(year, month, 1).getDay());
+  }, [currentDate]);
+
+  const preMonth = () => {
+    setcurrentDate(
+      new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1)
+    );
+  };
+
+  const nextMonth = () => {
+    setcurrentDate(
+      new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1)
+    );
+  };
+
+  const goToToday = () => {
+    setcurrentDate(new Date());
+  };
+
+  return (
+    <>
+      <Container className="calender my-2 p-0" fluid>
+        <Card style={calender1style}>
+          {/* Header with arrows and date */}
+          <Row
+            className="header"
+            style={{
+              padding: "10px",
+              display: "flex",
+              alignItems: "center",
+            }}
+          >
+            {/* Left section with arrows */}
+            <Col
+              xs={3}
+              sm={3}
+              md={3}
+              lg={2}
+              style={{ display: "flex", alignItems: "center" }}
+            >
+              <LuSquareArrowLeft
+                onClick={preMonth}
+                style={{ fontSize: "40px", color: "#006EBE", cursor: "pointer" }}
+              />
+              <BsArrowRightSquareFill
+                onClick={nextMonth}
+                style={{
+                  fontSize: "35px",
+                  color: "#006EBE",
+                  marginLeft: "10px",
+                  cursor: "pointer",
+                }}
+              />
+            </Col>
+
+            {/* Center section with month/year */}
+            <Col xs={6} sm={6} md={6} lg={6} style={{ textAlign: "center" }}>
+              <span
+                style={{
+                  fontWeight: "400",
+                  fontSize: "22px",
+                  lineHeight: "27.29px",
+                }}
+              >
+                {currentDate.toLocaleString("default", { month: "long" })}{" "}
+                {currentDate.getFullYear()}
+              </span>
+            </Col>
+
+            {/* Right section with Today button */}
+            <Col xs={3} sm={3} md={3} lg={3} style={{ textAlign: "right" }}>
+              <button
+                onClick={goToToday}
+                style={{
+                  width: "80px",
+                  height: "37px",
+                  borderRadius: "5px 0px 0px 0px",
+                  backgroundColor: "#006EBE",
+                  border: "none",
+                  color: "white",
+                }}
+              >
+                Today
+              </button>
+            </Col>
+          </Row>
+        </Card>
+        <Card
+          style={{
+            marginTop: "10px",
+            borderRadius: "5px",
+            border: "none",
+            height: "60px",
+            overflow: "hidden",
+            boxShadow: "0px 2px 4px 1px rgba(0, 0, 0, 0.2)",
+            fontSize: "1rem",
+          }}
+        >
+          <Row className="days-name" style={{ marginTop: "20px" }}>
+            {dayNames.map((day) => (
+              <Col key={day} className="day-name text-center">
+                {day}
+              </Col>
+            ))}
+          </Row>
+        </Card>
+
+        <Row
+          className="days mt-3"
+          style={{
+            gap: "10px",
+            flexWrap: "wrap",
+            overflow: "hidden",
+          }}
+        >
+          {Array.from({ length: Math.ceil((daysInMonth.length + startDay) / 7) }).map(
+            (_, rowIndex) => (
+              <div
+                key={rowIndex}
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  width: "100%",
+                }}
+              >
+                {Array.from({ length: 7 }).map((_, colIndex) => {
+                  const dayIndex = rowIndex * 7 + colIndex - startDay;
+
+                  if (rowIndex === 0 && colIndex < startDay) {
+                    // Empty cells for the first row
+                    return (
+                      <div
+                        key={`empty-${colIndex}`}
+                        style={{
+                          flex: "1 0 calc(100% / 7)",
+                          aspectRatio: "1 / 1",
+                          backgroundColor: "#fff",
+                          borderRadius: "5px",
+                          boxShadow: "0 2px 4px rgba(0, 0, 0, 0.1)",
+                        }}
+                      ></div>
+                    );
+                  }
+
+                  const day = daysInMonth[dayIndex];
+                  const isSunday = day && day.getDay() === 0;
+
+                  return day ? (
+                    <div
+                      key={colIndex}
+                      className={`border text-center ${
+                        selectedDay && selectedDay.getDate() === day.getDate()
+                          ? "selected"
+                          : ""
+                      }`}
+                      style={{
+                        flex: "1 0 calc(100% / 7)",
+                        aspectRatio: "1 / 1",
+                        backgroundColor: isToday(day) ? "#9BD0F6" : "#fff",
+                        color: isToday(day) ? "#fff" : "#000",
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        cursor: "pointer",
+                        borderRadius: "5px",
+                        boxShadow: "0 2px 4px rgba(0, 0, 0, 0.1)",
+                        position: "relative",
+                      }}
+                      onClick={() => setSelectedDay(day)}
+                    >
+                      {day.getDate()}
+                      {/* {isSunday && (
+                        <div
+                          style={{
+                            position: "absolute",
+                            bottom: "5px",
+                            right: "5px",
+                            backgroundColor: "red",
+                            color: "white",
+                            fontSize: "10px",
+                            padding: "2px 5px",
+                            borderRadius: "3px",
+                          }}
+                        >
+                          Sunday
+                        </div>
+                      )} */}
+
+{isSunday && (
+  <div
+    style={{
+      position: "absolute",
+      bottom: "5%",
+      right: "5%",
+      backgroundColor: "red",
+      color: "white",
+      fontSize: "clamp(8px, 1.2vw, 10px)", // Scales with the screen size
+      padding: "2px 4px",
+      borderRadius: "3px",
+      lineHeight: 1,
+      whiteSpace: "nowrap",
+      maxWidth: "80%", // Ensures the text doesn't overflow
+      textAlign: "center",
+    }}
+  >
+    Sunday
+  </div>
+)}
+
+                    </div>
+                  ) : (
+                    <div
+                      key={colIndex}
+                      style={{
+                        flex: "1 0 calc(100% / 7)",
+                        aspectRatio: "1 / 1",
+                        backgroundColor: "#fff",
+                        borderRadius: "5px",
+                        boxShadow: "0 2px 4px rgba(0, 0, 0, 0.1)",
+                      }}
+                    ></div>
+                  );
+                })}
+              </div>
+            )
+          )}
+        </Row>
+      </Container>
+    </>
+  );
+}
+
+export default Calender;
+// <Container className="m-0 p-0" fluid>
+    //   <Row  xs={12} sm={12} md={12} lg={12}>
+    //     <Col md={4} xs={12} lg={4} sm={12}>
+    //       <Card sm={4} style={card1}>
+    //         <Row xs={12} sm={12} md={12} lg={12}>
+    //           {" "}
+    //         </Row>
+    //         <Row className="m-1" lg={12} style={{gap:'30px'}}>
+    //           <Col>
+    //             <span className="Style1" >
+    //               Employee :-{" "}
+    //               <span
+    //                 style={{
+                      
+    //                   fontWeight: "300",
+    //                   fontSize: "15px",
+    //                   color: "#585858",
+    //                   margin:'px',
+                  
+                      
+    //                 }}
+    //               >
+    //                 {employeeData.Name}
+    //               </span>
+    //             </span>{" "}
+    //             <br/>  <br/>
+    //             <span className="Style1"> 
+    //               Employee ID:-{" "}
+    //               <span
+                  
+    //                 style={{
+    //                   fontWeight: "300",
+    //                   fontSize: "15px",
+    //                   color: "#585858",
+    //                 }}
+    //               >
+    //                 {employeeData.EmployeeID}
+    //               </span>
+    //             </span>
+    //           </Col>
+    //         </Row>
+    //         <Row xs={12} sm={12} md={12} lg={12}>
+    //           {" "}
+    //         </Row>
+    //       </Card>
+    //     </Col>
+    //     <Col md={4} xs={12} lg={4} sm={12}>
+    //       <Card sm={4} style={card1}>
+    //         <Row xs={12} sm={12} md={12} lg={12}>
+    //           {" "}
+    //         </Row>
+    //         <Row className="m-1" lg={12}>
+    //           <Col>
+    //             <span className="Style1">
+    //               Employee Working Hours :-{" "}
+    //               <span
+    //                 style={{
+    //                   fontWeight: "300",
+    //                   fontSize: "15px",
+    //                   color: "#585858",
+    //                 }}
+    //               >
+    //                 {employeeData.workingHours}
+    //               </span>
+    //             </span>{" "}
+    //             <br /> <br/>
+    //             <span className="Style1">
+    //             Employee Break Hours :-{" "}
+    //               <span
+    //                 style={{
+    //                   fontWeight: "300",
+    //                   fontSize: "15px",
+    //                   color: "#585858",
+    //                 }}
+    //               >
+    //                 {employeeData.breakHours}
+    //               </span>
+    //             </span>
+    //           </Col>
+    //         </Row>
+    //         <Row xs={12} sm={12} md={12} lg={12}>
+    //           {" "}
+    //         </Row>
+    //       </Card>
+    //     </Col>
+    //     <Col md={4} xs={12} lg={4} sm={12}>
+    //       <Card sm={4} style={card1}>
+    //         <Row xs={12} sm={12} md={12} lg={12}>
+    //           {" "}
+    //         </Row>
+    //         <Row className="m-1" lg={12}>
+    //           <Col>
+    //             <span className="Style1">
+    //               Total Working Hrs in this month :-{" "}
+    //               <span
+    //                 style={{
+    //                   fontWeight: "300",
+    //                   fontSize: "15px",
+    //                   color: "#585858",
+    //                 }}
+    //               >
+    //                 {employeeData.totalWorkingHours}
+    //               </span>
+    //             </span>{" "}
+    //             <br /> <br/>
+    //             <span className="Style1">
+    //               Difference from 8 Hrs :-{" "}
+    //               <span
+    //                 style={{
+    //                   fontWeight: "300",
+    //                   fontSize: "15px",
+    //                   color: "#585858",
+    //                 }}
+    //               >
+    //                 {employeeData.differenceFrom8Hrs}
+    //               </span>{" "}
+    //             </span>
+    //           </Col>
+    //         </Row>
+    //         <Row xs={12} sm={12} md={12} lg={12}>
+    //           {" "}
+    //         </Row>
+    //       </Card>
+    //     </Col>
+    //   </Row>
+    // </Container>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+import React, { useState, useEffect } from "react";
+import { doc, getDoc, getFirestore } from "firebase/firestore";
+import { app } from "../../firebase"; // Importing 'app' from firebaseConfig.js
+import { Container, Row, Col, Card } from "react-bootstrap";
+import './UserInternal.css'
+function UserInternalData() {
+  const card1 = {
+   
+  };
+
+  // State to store employee data
+  const [employeeData, setEmployeeData] = useState({
+    Name: "",
+    EmployeeID: "",
+    workingHours: "00.00",
+    breakHours: "00.00",
+    totalWorkingHours: "0",
+    differenceFrom8Hrs: "00:00",
+  });
+
+  useEffect(() => {
+    // Function to fetch employee data from Firestore
+    const fetchEmployeeData = async () => {
+      const db = getFirestore(app); // Using 'app' initialized in firebaseConfig.js
+      const docRef = doc(db, "faculty", "YHP5neJWtHJ2o5Ti5yhS"); // Replace "employeeID" with the actual document ID
+      const docSnap = await getDoc(docRef);
+
+      if (docSnap.exists()) {
+        const data = docSnap.data();
+        setEmployeeData({
+          Name: data.Name || "N/A",
+          EmployeeID: data.EmployeeID || "N/A",
+          workingHours: data.workingHours || "00.00",
+          breakHours: data.breakHours || "00.00",
+          totalWorkingHours: data.totalWorkingHours || "0",
+          differenceFrom8Hrs: data.differenceFrom8Hrs || "00:00",
+        });
+      } else {
+        console.log("No such document!");
+      }
+    };
+
+    fetchEmployeeData();
+  }, []); // Empty dependency array means this runs once when the component mounts
+
+  return (
+    <>
+   <Container className="m-0 p-0" fluid>
+        <Row xs={12} sm={12} md={12} lg={12}>
+          <Col md={4} xs={12} lg={4} sm={12}>
+            <Card sm={4} style={card1}>
+              <Row xs={12} sm={12} md={12} lg={12}>
+                <Col xs={9} sm={9} lg={9} md={8}>
+                  <h4>Employees</h4>
+                  <h5> /55</h5>
+                </Col>
+                <Col xs={3} sm={3} lg={3} md={4}>
+                  {/* <Image className="iconimgs" src={employee} roundedCircle /> */}
+                </Col>
+              </Row>
+
+            </Card>
+          </Col>
+          <Col md={4} xs={12} lg={4} sm={12}>
+            <Card sm={4} >
+
+              <Row xs={12} sm={12} md={12} lg={12}>
+                <Col xs={9} sm={9} lg={9} md={8}>
+                  <h4>Employees</h4>
+                  <h5>Attendance</h5>
+                </Col>
+                <Col xs={3} sm={3} lg={3} md={4}>
+                  {/* <Image className="iconimgs" src={attendence} roundedCircle /> */}
+                </Col>
+              </Row>
+
+            </Card>
+          </Col>
+          <Col md={4} xs={12} lg={4} sm={12}>
+            <Card sm={4} >
+
+              <Row lg={12}>
+                <Col xs={10} sm={10} lg={10} md={10}>
+                  <h5>Check In</h5>
+                  <h5>Check Out</h5>
+                  <h5>Leaves</h5>
+                </Col>
+                <Col xs={2} sm={2} lg={2} md={2}>
+                  <h5>h</h5>
+                  <h5>t</h5>
+                  <h5>va</h5>
+                </Col>
+              </Row>
+
+            </Card>
+          </Col>
+        </Row>
+      </Container>
+    </>
+  );
+}
+
+export default UserInternalData;
+
+
+
+{/* <Container className="m-0 p-0" fluid>
+      <Row  xs={12} sm={12} md={12} lg={12}>
+        <Col md={4} xs={12} lg={4} sm={12}>
+          <Card sm={4} style={card1}>
+            <Row xs={12} sm={12} md={12} lg={12}>
+              {" "}
+            </Row>
+            <Row className="m-1" lg={12} style={{gap:'30px'}}>
+              <Col>
+                <span className="Style1" >
+                  Employee :-{" "}
+                  <span
+                    style={{
+                      
+                      fontWeight: "300",
+                      fontSize: "15px",
+                      color: "#585858",
+                      margin:'px',
+                  
+                      
+                    }}
+                  >
+                    {employeeData.Name}
+                  </span>
+                </span>{" "}
+                <br/>  <br/>
+                <span className="Style1"> 
+                  Employee ID:-{" "}
+                  <span
+                  
+                    style={{
+                      fontWeight: "300",
+                      fontSize: "15px",
+                      color: "#585858",
+                    }}
+                  >
+                    {employeeData.EmployeeID}
+                  </span>
+                </span>
+              </Col>
+            </Row>
+            <Row xs={12} sm={12} md={12} lg={12}>
+              {" "}
+            </Row>
+          </Card>
+        </Col>
+        <Col md={4} xs={12} lg={4} sm={12}>
+          <Card sm={4} style={card1}>
+            <Row xs={12} sm={12} md={12} lg={12}>
+              {" "}
+            </Row>
+            <Row className="m-1" lg={12}>
+              <Col>
+                <span className="Style1">
+                  Employee Working Hours :-{" "}
+                  <span
+                    style={{
+                      fontWeight: "300",
+                      fontSize: "15px",
+                      color: "#585858",
+                    }}
+                  >
+                    {employeeData.workingHours}
+                  </span>
+                </span>{" "}
+                <br /> <br/>
+                <span className="Style1">
+                Employee Break Hours :-{" "}
+                  <span
+                    style={{
+                      fontWeight: "300",
+                      fontSize: "15px",
+                      color: "#585858",
+                    }}
+                  >
+                    {employeeData.breakHours}
+                  </span>
+                </span>
+              </Col>
+            </Row>
+            <Row xs={12} sm={12} md={12} lg={12}>
+              {" "}
+            </Row>
+          </Card>
+        </Col>
+        <Col md={4} xs={12} lg={4} sm={12}>
+          <Card sm={4} style={card1}>
+            <Row xs={12} sm={12} md={12} lg={12}>
+              {" "}
+            </Row>
+            <Row className="m-1" lg={12}>
+              <Col>
+                <span className="Style1">
+                  Total Working Hrs in this month :-{" "}
+                  <span
+                    style={{
+                      fontWeight: "300",
+                      fontSize: "15px",
+                      color: "#585858",
+                    }}
+                  >
+                    {employeeData.totalWorkingHours}
+                  </span>
+                </span>{" "}
+                <br /> <br/>
+                <span className="Style1">
+                  Difference from 8 Hrs :-{" "}
+                  <span
+                    style={{
+                      fontWeight: "300",
+                      fontSize: "15px",
+                      color: "#585858",
+                    }}
+                  >
+                    {employeeData.differenceFrom8Hrs}
+                  </span>{" "}
+                </span>
+              </Col>
+            </Row>
+            <Row xs={12} sm={12} md={12} lg={12}>
+              {" "}
+            </Row>
+          </Card>
+        </Col>
+      </Row>
+    </Container> */}

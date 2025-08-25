@@ -1,0 +1,74 @@
+.cccard5 {
+  margin: 10px;
+}
+
+.cccustom-input {
+  width: 100%;
+  font-size: 16px;
+}
+
+
+.ccimgs {
+  width: 285px;
+  height: 238px;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.cccard5 .form-group {
+  margin-bottom: 1rem;
+}
+
+@media (max-width:320px) {
+  .ccimgs {
+    width: 100% !important;
+    height: 238px !important;
+  }
+}
+
+@media (max-width:425px) {
+  .ccimgs {
+    width: 360px !important;
+    height: 238px !important;
+  }
+}
+
+
+@media (max-width: 375px) {
+
+  .ccimgs {
+    width: 330px !important;
+    height: 238px !important;
+  }
+
+
+  .cccustom-input {
+    font-size: 14px;
+  }
+
+  .cccard5 {
+    padding: 10px;
+  }
+
+
+  .ccsavebutton {
+    width: 100%;
+    padding: 10px;
+  }
+
+
+  .container {
+    padding: 0 10px;
+  }
+
+  .cccard5 .form-group {
+    width: 100%;
+  }
+
+
+  .form-group#avatar {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+}

@@ -1,0 +1,99 @@
+.delete-confirmation-box {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  width: 300px;
+  animation: zoomIn 0.3s ease-in-out;
+}
+
+.confirmation-message {
+  font-size: 14px;
+  margin-bottom: 20px;
+  font-family: "Kaumbh Sans", sans-serif;
+  width: 279px;
+  height: 17px;
+  font-weight: 400;
+
+}
+
+.confirmation-buttons {
+  display: flex;
+  justify-content: space-around;
+  width: 210px;
+  height: 30px;
+  border-radius: 8px;
+  margin-left: 120px;
+}
+
+.confirmation-button {
+  background-color: #ef333f;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+@keyframes zoomIn {
+  0% {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.yes {
+  width: 100px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid #E7E7E7;
+  background-color: #3354F4;
+  color: #F6EFE9;
+  font-weight: 600;
+  font-size: 14px;
+  font-family: "Kumbh sans";
+  line-height: "17.36px";
+}
+
+.no {
+  width: 100px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid #E7E7E7;
+  background-color: white;
+  color: #777777;
+  font-weight: 500;
+  font-size: 14px;
+  font-family: "Kumbh sans";
+  line-height: 17.36px;
+}
+
+.delete-blog {
+  color: #3354F4;
+  width: 87px;
+  height: 20px;
+  font-weight: 400;
+  font-size: 16px;
+  font-family: "Kumbh sans",
+}
+
+.cccard-header {
+  background-color: white;
+}
+
+@media (max-width:1440px) {
+  .ccfont2 {
+    padding: 5px 10px;
+  }
+
+
+  .ccfont1 {
+    padding: 0px 10px;
+  }
+}
+

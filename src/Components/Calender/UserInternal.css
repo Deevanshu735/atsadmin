@@ -1,0 +1,81 @@
+.Style1{
+    
+    font-family: 'Kumbh Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 18.6px;
+   
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    color: #000000;
+   
+}
+/* Style for truncating text on small mobile devices */
+.truncate-mobile {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  /* CSS for screen width less than 600px (mobile screens) */
+  @media (max-width: 600px) {
+    .truncate-mobile {
+      max-width: 20ch; /* Show only 5 characters */
+    }
+  }
+  
+  /* CSS for screen width between 601px and 1200px (tablet screens) */
+  @media (min-width: 601px) and (max-width: 1200px) {
+    .truncate-mobile {
+      max-width: 12ch; /* Show 12 characters */
+    }
+  }
+  
+  /* CSS for screen width greater than 1200px (large screens) */
+  @media (min-width: 1201px) {
+    .truncate-mobile {
+      max-width: 18ch; /* Show 18 characters */
+    }
+  }
+  
+/* Style for truncating text on mobile devices */
+.truncate-mobile {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  /* CSS for screen width less than 600px */
+  @media (max-width: 600px) {
+    .truncate-mobile {
+      max-width: 20ch; /* Only show 5 characters */
+    }
+  }
+  /* For large screens and up */
+
+  
+  /* For small screens */
+  @media (max-width: 767px) {
+    .margin-left-lg {
+      margin-left: 20px !important; /* Remove margin on small screens */
+    }
+    
+  }
+  @media (max-width: 767px) {
+    .margin-left-lg2 {
+      margin-left: 50px !important; /* Remove margin on small screens */
+    }
+    
+  }
+  @media (max-width: 767px) {
+    .margin-left-lg3 {
+      margin-left: 40px !important; /* Remove margin on small screens */
+    }
+    
+  }
+  @media (max-width: 767px) {
+    .margin-left-lg9 {
+      margin-left: 60px !important; /* Remove margin on small screens */
+    }
+    
+  }

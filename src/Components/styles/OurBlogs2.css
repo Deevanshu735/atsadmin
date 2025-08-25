@@ -1,0 +1,220 @@
+
+.ccimgstyle {
+
+  width: 155px;
+  height: 190px;
+  object-fit: cover;
+  margin: 16px 0;
+}
+
+@media (max-width: 425px) {
+  .ccimgstyle {
+    width: 330px;
+    height: 155px;
+  }
+}
+
+@media (max-width: 375px) {
+  .ccimgstyle {
+    width: 280px;
+    height: 155px;
+  }
+}
+
+@media (max-width: 320px) {
+  .ccimgstyle {
+    width: 230px;
+    height: 155px;
+  }
+}
+
+@media (max-width: 425px) {
+  .truncate-content {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+@media (max-width: 700px) {
+.ccimgstyle{
+  height: 20px;
+  width: 155px;
+}
+}
+@media (max-width: 430px) {
+  .truncate-content {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ccimgstyle{
+    width: 40px;
+    
+  }
+  .cccard4 {
+    width:100%;
+    margin: 10px 0;
+  }
+}
+
+@media (max-width: 425px) {
+  .cccard4 {
+    width:100%;
+    margin: 10px 0;
+  }
+}
+
+.cccard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 0;
+}
+
+.ccfont1 {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.ccbutton2 {
+  font-size: 0.875rem;
+  border-radius: 5px;
+  padding: 5px 10px;
+}
+
+@media (max-width: 425px) {
+  .cccard-header {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .ccfont1 {
+    margin-bottom: 5px;
+    width: 100%;
+  }
+
+  .ccbutton2 {
+    width: auto;
+    margin-top: 5px;
+  }
+}
+
+.ccfont1 {
+  font-size: 1.25rem;
+  font-weight: bold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0px;
+}
+
+.ccbutton2 {
+  font-size: 0.875rem;
+  border-radius: 5px;
+  padding: 5px 10px;
+}
+
+@media (max-width: 425px) {
+  .ccfont1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0px;
+  }
+}
+
+@media (max-width: 1024px) and (min-width: 430px) {
+  .ccimgstyle {
+    width: 90px;
+    height: 150px;
+  }
+}
+
+.ccfont2 {
+  font-weight: 400;
+  font-size: 15px;
+  padding: 5px 0;
+}
+
+@media (max-width: 425px) {
+  .ccfont2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal;
+    width: auto;
+  }
+}
+
+@media (max-width: 1024px) and (min-width: 770px) {
+  .ccimgstyle {
+    height: 155px;
+    width: 155px;
+  }
+
+  .ccfont1 {
+    width: 95%;
+    padding: 0 20px;
+  }
+
+  .ccfont2 {
+    width: 85%;
+    padding: 5px 20px;
+  }
+
+  .truncate-content {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+
+}
+
+@media (max-width: 768px) and (min-width: 430px) {
+  .ccimgstyle {
+    width: 110px;
+    height: 210px;
+  }
+
+  .ccfont1 {
+    padding: 0 20px;
+    width: 107%;
+  }
+
+  .ccfont2 {
+    padding: 5px 20px;
+  }
+}
+
+.delete-confirmation-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+  animation: zoomIn 0.3s ease-in-out;
+
+}
+@media (min-width: 992px) and (max-width: 1322px) {
+  .v1-1 {
+    margin-left: 50px;
+    
+  }
+}
+
